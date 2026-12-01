@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LR Evidence Workbench"
+version: 0.2.0
+authors:
+  - family-names: "Sha'ari"
+    given-names: "Ahmad Zulfahmi"
+    orcid: "https://orcid.org/0009-0009-1639-7421"
+    affiliation: "Universiti Sains Malaysia"
+license: MIT

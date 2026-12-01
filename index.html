@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com http://localhost:11434 http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LR Evidence Workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/pdfjs/pdf_viewer.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/exceljs/exceljs.min.js"></script>
+  <script src="vendor/jszip/jszip.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 data-i18n="appTitle">LR Evidence Workbench</h1>
+      <p class="sub" data-i18n="appSub"></p>
+    </div>
+    <div class="actions">
+      <label class="btn primary"><span data-i18n="openPdf"></span><input id="openPdf" type="file" accept="application/pdf" multiple hidden></label>
+      <button id="exportXlsx" type="button" class="btn" data-i18n="exportXlsx"></button>
+      <button id="exportCsv" type="button" class="btn" data-i18n="exportCsv"></button>
+      <button id="backup" type="button" class="btn" data-i18n="backup"></button>
+      <label class="btn"><span data-i18n="restore"></span><input id="restore" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="reader" aria-label="PDF">
+      <div class="rtool">
+        <button id="prev" type="button" class="mini" data-i18n="prev"></button>
+        <input id="pageNum" type="number" min="1" aria-label="page">
+        <span id="pageTotal" class="small"></span>
+        <button id="next" type="button" class="mini" data-i18n="next"></button>
+        <button id="zoomOut" type="button" class="mini" aria-label="zoom out">-</button>
+        <button id="zoomIn" type="button" class="mini" aria-label="zoom in">+</button>
+        <span id="pdfName" class="small muted"></span>
+      </div>
+      <div class="viewport">
+        <p id="emptyReader" class="muted"></p>
+        <div id="stage" class="stage" hidden>
+          <canvas id="canvas"></canvas>
+          <div id="textLayer" class="textLayer"></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <nav class="tabs">
+        <button type="button" class="tab active" data-tab="papers" data-i18n="tabPapers"></button>
+        <button type="button" class="tab" data-tab="claims" data-i18n="tabClaims"></button>
+        <button type="button" class="tab" data-tab="search" data-i18n="tabSearch"></button>
+        <button type="button" class="tab" data-tab="settings" data-i18n="tabSettings"></button>
+      </nav>
+      <div id="pane-papers" class="pane">
+        <div class="list"><div id="paperList"></div><button id="addPaperBtn" type="button" class="mini"></button></div>
+        <div id="editor"></div>
+      </div>
+      <div id="pane-claims" class="pane" hidden><div id="claimsHost"></div><button id="addClaimBtn" type="button" class="mini primary"></button></div>
+      <div id="pane-search" class="pane" hidden><div id="searchHost"></div><button id="addSearchBtn" type="button" class="mini primary"></button></div>
+      <div id="pane-settings" class="pane" hidden><div id="settingsHost"></div></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

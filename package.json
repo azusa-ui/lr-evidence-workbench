@@ -1,0 +1,17 @@
+{
+  "name": "lr-evidence-workbench",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Static web app: PDF reader, IMRaD evidence matrix and strict quote verifier for literature reviews.",
+  "scripts": {
+    "test": "node --test tests/verify.test.mjs tests/export.test.mjs tests/ai.test.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "6.5.438"
+  },
+  "license": "MIT"
+}
