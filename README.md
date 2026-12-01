@@ -61,6 +61,22 @@ then open `http://localhost:8080`.
 
 Digits, decimal points, percent signs and words are never altered. Similarity scores are shown only to help you read near misses and never count as a pass. Changing a quote or its page clears an earlier result.
 
+## Usage statistics (maintainer)
+
+GitHub shows traffic for 14 days only. The workflow `Log repository traffic` saves it every Monday (02:17 UTC) to the `traffic-data` branch, for every public non-fork repository of the account:
+
+- `data/daily.csv`: views, unique visitors, clones and unique cloners per repository and day.
+- `data/referrers.csv` and `data/paths.csv`: top referrers and top pages, one snapshot per run.
+- `data/snapshot.csv`: stars, forks, watchers and open issues per run.
+
+One-time setup:
+
+1. Create a fine-grained personal access token (Settings, Developer settings): repository access to your public repositories, permission **Administration: Read-only**.
+2. In this repo, Settings, Secrets and variables, Actions, add a secret named `TRAFFIC_TOKEN` with that token.
+3. Actions tab, `Log repository traffic`, Run workflow, to test it.
+
+The numbers are counts only. Clones, forks and offline copies are not the same as users. The `traffic-data` branch is public because this repository is public. GitHub may disable scheduled workflows after 60 days without repository activity; re-enable it in the Actions tab if that happens.
+
 ## Known limits
 
 - The AI feature has been tested with mocked provider responses only, not with live Claude, Gemini or Ollama calls. Model names change; use the model list button.
